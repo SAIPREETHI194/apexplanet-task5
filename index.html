@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ApexShop - a simple e-commerce web app built with HTML, CSS and JavaScript.">
+  <title>ApexShop - Capstone Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">ApexShop</div>
+
+    <input type="text" id="searchInput" class="search" placeholder="Search products..." aria-label="Search products">
+
+    <div class="top-actions">
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark mode">&#9790;</button>
+      <button id="cartBtn" class="icon-btn" type="button" aria-label="Open cart">
+        &#128722; <span id="cartCount" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Shop Smart. Shop Fast.</h1>
+    <p>A capstone project built with HTML, CSS and JavaScript</p>
+  </section>
+
+  <main>
+    <div class="filters">
+      <div class="filter-item">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter">
+          <option value="all">All</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Home">Home</option>
+          <option value="Books">Books</option>
+        </select>
+      </div>
+
+      <div class="filter-item">
+        <label for="sortSelect">Sort By</label>
+        <select id="sortSelect">
+          <option value="rating-desc">Rating: High to Low</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <p id="resultCount" class="result-count"></p>
+    <div id="productGrid" class="product-grid"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 ApexShop | ApexPlanet Internship Task 5</p>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div id="overlay" class="overlay"></div>
+  <aside id="cartDrawer" class="drawer" aria-label="Shopping cart">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button id="closeCart" class="icon-btn dark-text" type="button" aria-label="Close cart">&#10005;</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="cartTotal">&#8377;0</strong>
+      </div>
+      <button id="checkoutBtn" class="btn full" type="button">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout modal -->
+  <div id="checkoutModal" class="modal">
+    <div class="modal-box">
+      <button id="closeModal" class="modal-close" type="button" aria-label="Close checkout">&#10005;</button>
+
+      <div id="checkoutFormWrap">
+        <h2>Checkout</h2>
+        <form id="checkoutForm" novalidate>
+          <div class="form-group">
+            <label for="cName">Full Name</label>
+            <input type="text" id="cName" placeholder="Your name">
+            <span class="error" id="cNameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="cEmail">Email</label>
+            <input type="email" id="cEmail" placeholder="you@example.com">
+            <span class="error" id="cEmailError"></span>
+          </div>
+          <div class="form-group">
+            <label for="cAddress">Address</label>
+            <textarea id="cAddress" rows="3" placeholder="Delivery address"></textarea>
+            <span class="error" id="cAddressError"></span>
+          </div>
+          <button type="submit" class="btn full">Place Order</button>
+        </form>
+      </div>
+
+      <div id="orderSuccess" class="order-success hidden">
+        <h2>Order Placed!</h2>
+        <p id="orderMsg"></p>
+        <button id="doneBtn" class="btn" type="button">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
